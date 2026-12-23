@@ -9,7 +9,7 @@ import logging
 import os
 from contextlib import asynccontextmanager, suppress
 from dataclasses import asdict
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -170,7 +170,7 @@ class LiveState:
             }
         net_import = round(demand - solar, 2)
         return {
-            "timestamp": datetime.now(UTC).isoformat(),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
             "profile_timestamp": row["timestamp"],
             "agents": agents,
             "clearing_price": clearing_price,
